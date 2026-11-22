@@ -14,7 +14,7 @@ composer cs-check     # coding standards
 composer qa           # all three
 ```
 
-CI runs the matrix on PHP 8.1, 8.2, 8.3, and 8.4, with both highest and lowest installable dependencies, plus separate static-analysis and coding-standards jobs.
+CI runs the matrix on PHP 8.2, 8.3, 8.4, and 8.5 with the highest installable dependencies, plus a PHP 8.2 run with the lowest, and separate static-analysis and coding-standards jobs.
 
 The test file is `tests/PerformanceMeterTest.php`. Notable patterns:
 
@@ -150,4 +150,4 @@ This is usually the lower-friction option for tests that simply care that the pr
 
 - Tests using `usleep()` should sleep long enough to defeat scheduler noise — `usleep(5_000)` (5 ms) is a reasonable floor for "non-zero" assertions.
 - `memory_get_usage()` figures include the small per-call cost of PHPUnit's own machinery; do not assert specific byte counts.
-- PHPUnit 10 dropped `@dataProvider` annotations in favour of the `#[DataProvider]` attribute. The package's own suite uses the attribute form throughout — copy that pattern if you target PHPUnit 10+.
+- PHPUnit 10 introduced attributes such as `#[DataProvider]` as the way to attach metadata to tests; when a test carries attributes, doc-comment annotations on it are ignored (see the [PHPUnit 10.5 attributes reference](https://docs.phpunit.de/en/10.5/attributes.html)). The package's own suite uses the attribute form — copy that pattern if you target PHPUnit 10+.

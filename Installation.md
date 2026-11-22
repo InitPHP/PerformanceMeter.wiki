@@ -6,7 +6,7 @@ PerformanceMeter is distributed on [Packagist](https://packagist.org/packages/in
 
 | Requirement | Version |
 | --- | --- |
-| PHP | **8.1** or higher |
+| PHP | **8.2** or higher |
 | Composer | Optional (manual include is supported) |
 | Extensions | None |
 
@@ -29,7 +29,7 @@ use InitPHP\PerformanceMeter\PerformanceMeter;
 To pin the major version explicitly:
 
 ```bash
-composer require initphp/performance-meter:^2.0
+composer require initphp/performance-meter:^3.0
 ```
 
 ## Without Composer

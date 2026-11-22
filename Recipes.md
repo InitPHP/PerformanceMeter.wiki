@@ -80,3 +80,53 @@ try {
 ```
 
 The measurement records and the metric is logged even if `$handler->run()` throws.
+
+### One checkpoint pair per loop iteration
+
+Every name lives in the same registry, so iteration N overwrites iteration N-1 unless the name carries the index:
+
+```php
+foreach ($batches as $index => $batch) {
+    PerformanceMeter::setPointer("batch:$index:start");
+    process($batch);
+    PerformanceMeter::setPointer("batch:$index:end");
+}
+
+foreach (array_keys($batches) as $index) {
+    printf(
+        "batch %d: %ss\n",
+        $index,
+        PerformanceMeter::elapsedTime("batch:$index:start", "batch:$index:end"),
+    );
+}
+```
+
+If you only want a running total, collect the delta on each pass and keep two reusable names:
+
+```php
+$total = 0.0;
+foreach ($batches as $batch) {
+    PerformanceMeter::setPointer('it-start');
+    process($batch);
+    PerformanceMeter::setPointer('it-end');
+
+    $total += PerformanceMeter::elapsedTime('it-start', 'it-end', 6);
+}
+PerformanceMeter::reset(); // optional, frees the two slots
+printf("Total processing time: %.6fs\n", $total);
+```
+
+### Probe-or-skip with `has()`
+
+When a call site cannot know whether an earlier code path already recorded a checkpoint, guard with [`has()`](API-Reference#has) instead of catching the exception:
+
+```php
+if (!PerformanceMeter::has('boot')) {
+    PerformanceMeter::setPointer('boot');
+}
+
+// later, anywhere in the request:
+echo PerformanceMeter::elapsedTime('boot');
+```
+
+This is especially useful for instrumenting library code that may be loaded in different orders.

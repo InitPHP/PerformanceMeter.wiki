@@ -30,7 +30,7 @@ echo PerformanceMeter::memoryUsage('start', 'end'),  " delta\n";
 
 A tool for **probe-style measurements** in small PHP programs. Drop a `setPointer()` call into your code, drop another later, ask for the delta. Nothing more.
 
-It is **intentionally minimal**: one class, six static methods (plus one alias), no configuration, no instances, no dependencies. The intended audience is people writing one-off benchmarks, CLI tools, cron jobs, library examples, and reproducer scripts — places where the friction of installing and learning a "real" profiler is the whole reason the measurement never gets added.
+It is **intentionally minimal**: one class, seven static methods (plus one alias), no configuration, no instances, no dependencies. The intended audience is people writing one-off benchmarks, CLI tools, cron jobs, library examples, and reproducer scripts — places where the friction of installing and learning a "real" profiler is the whole reason the measurement never gets added.
 
 ## What this package is not
 
@@ -48,12 +48,12 @@ See [Use Cases & Comparison](Use-Cases) for a side-by-side with `symfony/stopwat
 
 ## Status
 
-- Requires **PHP 8.1+**
+- Requires **PHP 8.2+**
 - Zero runtime dependencies
 - 100 % line / method / class test coverage
-- CI runs on PHP 8.1 → 8.4 with both highest and lowest installable dependencies
+- CI runs on PHP 8.2 → 8.5 with the highest installable dependencies, plus a PHP 8.2 run with the lowest
 - Static analysis: PHPStan `level: max`, clean
-- Coding standard: PSR-12 + PHP 8.1 migration set, enforced in CI
+- Coding standard: PER-CS via PHP-CS-Fixer, enforced in CI
 
 ## Quick links
 

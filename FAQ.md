@@ -108,7 +108,7 @@ PerformanceMeter is a library, not an application. Libraries publish version con
 
 The org-wide [CONTRIBUTING guide](https://github.com/InitPHP/.github/blob/main/CONTRIBUTING.md) is the entry point. For this specific package:
 
-- The whole behaviour is in `src/PerformanceMeter.php` (about 230 lines) — small enough to read in one sitting.
+- The whole behaviour is in `src/PerformanceMeter.php` (about 270 lines) — small enough to read in one sitting.
 - Tests are in `tests/PerformanceMeterTest.php` with 100 % coverage — start by reading them to see the contract.
 - Run `composer qa` locally before opening a PR; CI runs the same checks.
 
